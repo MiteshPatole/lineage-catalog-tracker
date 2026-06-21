@@ -1,0 +1,78 @@
+{
+  "raw.crm_customers_export": {
+    "description": "Raw nightly export from CRM. Contains PII.",
+    "owner": "CRM Team",
+    "classification": "PII",
+    "columns": {
+      "customer_id": "Internal CRM customer identifier",
+      "first_name": "Customer first name (PII)",
+      "last_name": "Customer last name (PII)",
+      "email": "Customer email address (PII)",
+      "signup_date": "Date the customer record was created"
+    }
+  },
+  "raw.erp_orders_export": {
+    "description": "Raw nightly export from the ERP order system.",
+    "owner": "Finance Systems Team",
+    "classification": "Internal",
+    "columns": {
+      "order_id": "ERP order identifier",
+      "customer_id": "Foreign key to crm_customers_export",
+      "order_date": "Date the order was placed",
+      "total_amount": "Order total in EUR"
+    }
+  },
+  "staging.customers": {
+    "description": "Cleaned, deduplicated customer staging table.",
+    "owner": "Data Platform Team",
+    "classification": "PII",
+    "columns": {
+      "customer_id": "Internal CRM customer identifier",
+      "first_name": "Customer first name (PII)",
+      "last_name": "Customer last name (PII)",
+      "email": "Customer email address (PII)",
+      "signup_date": "Date the customer record was created"
+    }
+  },
+  "staging.orders": {
+    "description": "Cleaned order staging table.",
+    "owner": "Data Platform Team",
+    "classification": "Internal",
+    "columns": {
+      "order_id": "ERP order identifier",
+      "customer_id": "Foreign key to staging.customers",
+      "order_date": "Date the order was placed",
+      "total_amount": "Order total in EUR"
+    }
+  },
+  "marts.customer_orders": {
+    "description": "Customer + order join, used by Sales and Finance reporting.",
+    "owner": "Analytics Team",
+    "classification": "PII",
+    "columns": {
+      "customer_id": "Internal CRM customer identifier",
+      "first_name": "Customer first name (PII)",
+      "last_name": "Customer last name (PII)",
+      "order_id": "ERP order identifier",
+      "total_amount": "Order total in EUR"
+    }
+  },
+  "marts.customer_ltv": {
+    "description": "Customer lifetime value aggregate, refreshed daily.",
+    "owner": "Analytics Team",
+    "classification": "Internal",
+    "columns": {
+      "customer_id": "Internal CRM customer identifier",
+      "lifetime_value": "Sum of total_amount across all orders for the customer"
+    }
+  },
+  "governance.customer_ltv_masked": {
+    "description": "Compliance-facing view: LTV without name/email, safe for broader internal sharing.",
+    "owner": "Data Governance Team",
+    "classification": "Internal",
+    "columns": {
+      "customer_id": "Internal CRM customer identifier",
+      "lifetime_value": "Sum of total_amount across all orders for the customer"
+    }
+  }
+}
